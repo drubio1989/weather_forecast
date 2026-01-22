@@ -7,7 +7,7 @@ class WeatherService
   def initialize(location)
     @lat = location.fetch(:lat, nil)
     @lon = location.fetch(:lon, nil)
-    @zip_code = location.fetch(:location, nil)
+    @zip_code = location.fetch(:zip_code, nil)
   end
   
   def self.call(location)
@@ -15,8 +15,9 @@ class WeatherService
   end
   
   def call
+    return fetch_weather.merge(cached: false) if @zip_code.blank?
+
     cache_key = "forecast:#{@zip_code}"
-    
     cached_data = Rails.cache.read(cache_key)
     return cached_data.merge(cached: true) if cached_data.present?
 

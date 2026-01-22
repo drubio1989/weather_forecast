@@ -6,6 +6,7 @@ class ForecastsController < ApplicationController
     @address = params[:address]
 
     @location = fetch_location
+    
     if @location.nil?
       flash.now[:alert] = "Could not find address '#{@address}'"
       return render :new
