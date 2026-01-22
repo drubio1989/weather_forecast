@@ -19,14 +19,7 @@ class WeatherService
     
     cached_data = Rails.cache.read(cache_key)
     return cached_data.merge(cached: true) if cached_data.present?
-    
-    if cached_data.present?
-  Rails.logger.info("WEATHER CACHE HIT for zip #{@zip_code}")
-  return cached_data.merge(cached: true)
-end
-
-Rails.logger.info("WEATHER CACHE MISS for zip #{@zip_code}")
-    
+     
     Rails.cache.fetch("#{cache_key}", expires_in: 30.minutes) do
       uri = URI(OPENWEATHER_ONE_CALL_URL)
       uri.query = URI.encode_www_form(
