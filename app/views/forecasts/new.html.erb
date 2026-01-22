@@ -1,20 +1,28 @@
 <h1>Weather Forecast</h1>
+<% if flash.now[:alert].present? %>
+  <div style="color: red; margin-bottom: 1em;">
+    <%= flash.now[:alert] %>
+  </div>
+<% end %>
 <%= form_with url: forecasts_path, method: :post, data: { turbo: false } do |form| %>
+  <div style="margin-bottom: 1em;">
+    <%= form.label :address, "Enter an address:" %><br>
+    <%= form.text_field :address, value: @address, required: true, style: "width: 300px;" %>
+  </div>
   <div>
-    <%= form.label :address, "Enter an address" %>
-    <br>
-    <%= form.text_field :address, required: true %>
-    <div>
-      <%= form.submit "Get Forecast"%>
-    </div>
+    <%= form.submit "Get Forecast" %>
   </div>
 <% end %>
 <% if @forecast.present? %>
-  <p><strong>Temperature:</strong> <%= @forecast[:temperature] %> °F</p>
-  <p><strong>High:</strong> <%= @forecast[:high] %> °F</p>
-  <p><strong>Low:</strong> <%= @forecast[:low] %> °F</p>
-  <p>
-    <strong>Source:</strong>
-    <%= @forecast[:cached] ? "Cached" : "Live" %>
-  </p>
+  <div style="margin-top: 2em; padding: 1em; border: 1px solid #ccc; border-radius: 6px; width: 350px;">
+    <p><strong>Address:</strong> <%= @address %></p>
+    <p><strong>Zip Code:</strong> <%= @location[:zip_code] %></p>
+    <p><strong>Current Temperature:</strong> <%= @forecast[:temperature] %> °F</p>
+    <p><strong>High:</strong> <%= @forecast[:high] %> °F</p>
+    <p><strong>Low:</strong> <%= @forecast[:low] %> °F</p>
+    <p>
+      <strong>Source:</strong>
+      <%= @forecast[:cached] ? "Cached" : "Live" %>
+    </p>
+  </div>
 <% end %>

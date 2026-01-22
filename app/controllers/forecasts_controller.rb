@@ -3,14 +3,21 @@ class ForecastsController < ApplicationController
   end
 
   def create
-    @address = params[:address].to_s.strip
+    @address = params[:address]
 
     @location = fetch_location
-    return render :new if @location.nil?
+    if @location.nil?
+      flash.now[:alert] = "Could not find address '#{@address}'"
+      return render :new
+    end
 
+  
     @forecast = fetch_forecast
-    return render :new if @forecast.nil?
-
+    if @forecast.nil?
+      flash.now[:alert] = "Forecast unavailable at this time for '#{@address}'"
+      return render :new
+    end
+    
     render :new
   end
 
@@ -20,7 +27,6 @@ class ForecastsController < ApplicationController
     GeocodingService.call(@address)
   rescue StandardError => e
     Rails.logger.error("Geocoding failed for '#{@address}': #{e.message}")
-    flash.now[:alert] = "Could not find address '#{@address}'"
     nil
   end
 
@@ -28,7 +34,6 @@ class ForecastsController < ApplicationController
     WeatherService.call(@location)
   rescue StandardError => e
     Rails.logger.error("WeatherService failed for '#{@location[:zip_code]}': #{e.message}")
-    flash.now[:alert] = "Forecast unavailable at this time for '#{@address}'"
     nil
   end
 end
