@@ -29,8 +29,16 @@ class GeocodingService
       http.request(request)
     end
     
-    results = JSON.parse(response.body) if response.is_a?(Net::HTTPSuccess)
+    results = JSON.parse(response.body).first if response.is_a?(Net::HTTPSuccess)
    
-    zip_code = results.first.dig("address", "postcode")
+    zip_code = results.dig("address", "postcode")
+    lat = results.dig("lat")
+    lon = results.dig("lon")
+    
+    {
+      zip_code: zip_code,
+      lat: lat,
+      lon: lon
+    }
   end
 end
