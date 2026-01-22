@@ -3,13 +3,13 @@ require "json"
 
 class GeocodingService
   NOMINATIM_API_URL = "https://nominatim.openstreetmap.org/search".freeze
-  
+
   def initialize(address)
     @address = address
   end
   
   def self.call(address)
-    new(address)
+    new(address).call
   end
   
   def call
@@ -22,9 +22,15 @@ class GeocodingService
       limit: 1
     )
     
-    response = Net::HTTP.get_response(uri)
-    results = JSON.parse(res.body) if results.is_a?(Net::HTTPSuccess)
+    request = Net::HTTP::Get.new(uri)
+    request["User-Agent"] = "ForecastApp/1.0 (drubio1989@gmail.com)".freeze
     
-    zip_code = results.dig(:address, :postcode)
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+      http.request(request)
+    end
+    
+    results = JSON.parse(response.body) if response.is_a?(Net::HTTPSuccess)
+   
+    zip_code = results.first.dig("address", "postcode")
   end
 end
