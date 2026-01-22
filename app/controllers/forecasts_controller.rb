@@ -6,6 +6,10 @@ class ForecastsController < ApplicationController
     address = params[:address]
     
     location = GeocodingService.call(address)
-    forecast = WeatherService.call(location)   
+    @forecast = WeatherService.call(location)
+    @zip_code = location[:zip_code]
+    @address = address
+    
+    render :new
   end
 end

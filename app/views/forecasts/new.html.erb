@@ -1,5 +1,5 @@
 <h1>Weather Forecast</h1>
-<%= form_with url: forecasts_path, method: :post, local: true do |form| %>
+<%= form_with url: forecasts_path, method: :post, data: { turbo: false } do |form| %>
   <div>
     <%= form.label :address, "Enter an address" %>
     <br>
@@ -8,4 +8,13 @@
       <%= form.submit "Get Forecast"%>
     </div>
   </div>
+<% end %>
+<% if @forecast.present? %>
+  <p><strong>Temperature:</strong> <%= @forecast[:temperature] %> °F</p>
+  <p><strong>High:</strong> <%= @forecast[:high] %> °F</p>
+  <p><strong>Low:</strong> <%= @forecast[:low] %> °F</p>
+  <p>
+    <strong>Source:</strong>
+    <%= @forecast[:cached] ? "Cached" : "Live" %>
+  </p>
 <% end %>
