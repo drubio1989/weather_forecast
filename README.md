@@ -1,24 +1,37 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Weather Forecast App
 
-Things you may want to cover:
+A simple Ruby on Rails application that retrieves and displays current weather information for a user-provided address. The app uses geocoding to translate addresses into geographic coordinates and fetches live weather data with intelligent caching to reduce redundant API calls.
 
-* Ruby version
 
-* System dependencies
+Features
 
-* Configuration
+Accepts a free-form U.S. address as input
 
-* Database creation
+Geocodes the address to latitude / longitude using OpenStreetMap Nominatim
 
-* Database initialization
+Retrieves current temperature, daily high, and daily low from OpenWeather
 
-* How to run the test suite
+Caches weather results by ZIP code for 30 minutes
 
-* Services (job queues, cache servers, search engines, etc.)
+Indicates whether results were served from cache or live data
 
-* Deployment instructions
+Graceful error handling for invalid addresses or API failures
 
-* ...
+-------------------------------------------------------------
+
+## Instructions
+
+git clone <repository-url>
+cd weather_forecast
+
+bundle install
+
+rails credentials:edit
+
+openweather:
+  api_key: YOUR_API_KEY
+
+
+rails server
